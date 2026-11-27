@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Personal Website</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f7f6f2;
+        color: #263b35;
+        transition: 0.3s;
+    }
+
+    nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 25px;
+        padding: 22px;
+        background: #ffffff;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    nav a {
+        color: #52796f;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    header {
+        padding: 100px 20px;
+        text-align: center;
+        background: linear-gradient(135deg, #cad2c5, #84a98c);
+    }
+
+    header h1 {
+        font-size: 48px;
+        margin: 15px 0;
+    }
+
+    header p {
+        font-size: 18px;
+    }
+
+    section {
+        max-width: 1000px;
+        margin: auto;
+        padding: 50px 25px;
+    }
+
+    h2 {
+        font-size: 28px;
+        margin-bottom: 25px;
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .card {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px #0000000d;
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+    }
+
+    .emoji {
+        font-size: 35px;
+    }
+
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 15px;
+    }
+
+    .gallery img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+    button {
+        background: #52796f;
+        color: white;
+        border: none;
+        padding: 12px 22px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 15px;
+    }
+
+    button:hover {
+        background: #354f52;
+    }
+
+    footer {
+        background: #354f52;
+        color: white;
+        text-align: center;
+        padding: 30px;
+    }
+
+    .dark {
+        background: #182522;
+        color: #eeeeee;
+    }
+
+    .dark nav,
+    .dark .card {
+        background: #263b35;
+    }
+
+    .dark nav a {
+        color: #cad2c5;
+    }
+
+    .dark header {
+        background: #354f52;
+    }
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#interests">INTERESTS</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#contact">CONTACT</a>
+</nav>
+
+<header id="home">
+    <p>WELCOME TO MY SPACE</p>
+    <h1>Hello, World!</h1>
+    <p>배우고, 경험하고, 기록하는 공간</p>
+    <button onclick="toggleDarkMode()">🌙 화면 테마 변경</button>
+</header>
+
+<section id="about">
+    <h2>01. About Me</h2>
+    <div class="card">
+        <h3>안녕하세요!</h3>
+        <p>저는 새로운 것을 배우고 다양한 경험을 쌓는 대학생입니다.</p>
+        <p>이 홈페이지는 저의 관심사와 활동을 기록하기 위해 만들었습니다.</p>
+        <p>전공: 독어독문학</p>
+        <p>관심 분야: 언어, 문화, 법, 디지털 인문학</p>
+    </div>
+</section>
+
+<section id="interests">
+    <h2>02. My Interests</h2>
+
+    <div class="cards">
+        <div class="card">
+            <div class="emoji">📚</div>
+            <h3>Language</h3>
+            <p>독일어와 영어를 공부하며 다양한 문화를 이해합니다.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">✈️</div>
+            <h3>Travel</h3>
+            <p>새로운 도시를 여행하고 다양한 사람과 문화를 경험합니다.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">💻</div>
+            <h3>Digital Humanities</h3>
+            <p>디지털 기술과 인문학을 결합하는 방법을 탐구합니다.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">⚖️</div>
+            <h3>Law</h3>
+            <p>사회와 법, 그리고 인간의 권리에 관심이 있습니다.</p>
+        </div>
+    </div>
+</section>
+
+<section id="gallery">
+    <h2>03. Photo Gallery</h2>
+
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=600" alt="자연 풍경">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600" alt="여행 풍경">
+        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600" alt="도서관">
+    </div>
+</section>
+
+<section>
+    <h2>04. Today's Message</h2>
+
+    <div class="card">
+        <p id="quote">버튼을 눌러 오늘의 메시지를 확인하세요!</p>
+        <button onclick="newQuote()">새로운 메시지 보기</button>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>05. Contact</h2>
+
+    <div class="card">
+        <p>제 홈페이지에 방문해 주셔서 감사합니다.</p>
+        <button onclick="alert('좋은 하루 보내세요!')">인사하기 👋</button>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 My Personal Website</p>
+    <p>Made with HTML, CSS & JavaScript</p>
+    <p id="date"></p>
+</footer>
+
+<script>
+    function toggleDarkMode() {
+        document.body.classList.toggle("dark");
+    }
+
+    const quotes = [
+        "작은 시작이 큰 변화를 만듭니다.",
+        "오늘의 경험이 내일의 나를 만듭니다.",
+        "새로운 배움에는 끝이 없습니다.",
+        "완벽함보다 꾸준함이 중요합니다.",
+        "Every day is a new beginning."
+    ];
+
+    function newQuote() {
+        const random = Math.floor(Math.random() * quotes.length);
+        document.getElementById("quote").textContent = quotes[random];
+    }
+
+    document.getElementById("date").textContent =
+        new Date().toLocaleDateString("ko-KR");
+</script>
+
+</body>
+</html>
